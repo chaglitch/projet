@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premières Expérimentations</title>
+    <style>
+        /* Styles Globaux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: #000000; /* Fond noir pur */
+            color: #ffffff;            /* Texte blanc pur */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 50px;
+        }
+
+        /* En-tête (Titres à gauche) */
+        header {
+            margin-bottom: 70px;
+            text-align: left;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.05rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #ffffff; 
+            border-left: 4px solid #ffffff; 
+            padding-left: 15px;
+            opacity: 0.8; 
+        }
+
+        /* Grille parfaite à 3 colonnes pour les 6 éléments */
+        .grille-jeux {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(250px, 380px));
+            gap: 40px 30px;
+            justify-content: center;
+            align-content: center;
+            margin: auto;
+            width: 100%;
+        }
+
+        /* --- VIGNETTES CLASSIQUES (Sombres) --- */
+        .carte-jeu {
+            background-color: #111111;
+            border-radius: 16px;
+            overflow: hidden;
+            text-decoration: none;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #222222;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .carte-jeu:hover {
+            transform: translateY(-8px);
+            border-color: #ffffff; 
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- VIGNETTES SECTION CORPS (Blanches par défaut) --- */
+        .carte-jeu.section-corps {
+            background-color: #ffffff;
+            border: 1px solid #ffffff;
+            color: #000000;
+        }
+
+        .carte-jeu.section-corps .info-jeu {
+            background-color: #ffffff;
+            border-top: 1px solid #eeeeee;
+        }
+
+        .carte-jeu.section-corps .info-jeu h3 {
+            color: #000000;
+        }
+
+        /* Au survol : le contour devient noir et l'ombre est noire */
+        .carte-jeu.section-corps:hover {
+            border-color: #000000;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Zone du Visuel */
+        .visuel-jeu {
+            width: 100%;
+            height: 210px;
+            background-color: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visuel-jeu img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            transition: transform 0.5s ease;
+        }
+
+        .carte-jeu:hover .visuel-jeu img {
+            transform: scale(1.08);
+        }
+
+        /* Bandeau titre */
+        .info-jeu {
+            padding: 20px;
+            background-color: #111111;
+            border-top: 1px solid #222222;
+            text-align: center;
+        }
+
+        /* --- MARQUEUR TEXTE "CORPS" --- */
+        .carte-jeu.avec-label::after {
+            content: "corps";
+            position: absolute;
+            top: -30px;
+            left: 0;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: lowercase;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .grille-jeux {
+                grid-template-columns: repeat(2, minmax(280px, 420px));
+            }
+            .carte-jeu.avec-label::after {
+                display: none; /* Cache le mot corps si la grille change de forme */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grille-jeux {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+            }
+            body { padding: 25px; }
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Premières Expérimentations</h1>
+        <h2>Étape 1 : Comprendre en détournant les réversibilités vidéoludiques</h2>
+    </header>
+
+    <main class="grille-jeux">
+
+        <a href="jeux/trace/index.html" target="_blank" class="carte-jeu">
+            <div class="visuel-jeu">
+                <img src="images/trace.png" alt="Trace">
+            </div>
+            <div class="info-jeu">
+                <h3>Trace</h3>
+            </div>
+        </a>
+
+        <a href="jeux/constellation/index.html" target="_blank" class="carte-jeu">
+            <div class="visuel-jeu">
+                <img src="images/constellation.png" alt="Constellation">
+            </div>
+            <div class="info-jeu">
+                <h3>Constellation</h3>
+            </div>
+        </a>
+
+        <a href="jeux/proxy/index.html" target="_blank" class="carte-jeu section-corps avec-label">
+            <div class="visuel-jeu">
+                <img src="images/proxy.png" alt="Proxy">
+            </div>
+            <div class="info-jeu">
+                <h3>Proxy</h3>
+            </div>
+        </a>
+
+        <a href="jeux/pacman-repeat/index.html" target="_blank" class="carte-jeu">
+            <div class="visuel-jeu">
+                <img src="images/pacman.png" alt="RePac-Man">
+            </div>
+            <div class="info-jeu">
+                <h3>RePac-Man</h3>
+            </div>
+        </a>
+
+        <a href="jeux/unityrewind/index.html" target="_blank" class="carte-jeu">
+            <div class="visuel-jeu">
+                <img src="images/unityrewind.png" alt="Chef d'Orchestre">
+            </div>
+            <div class="info-jeu">
+                <h3>Chef d'Orchestre (Unity)</h3>
+            </div>
+        </a>
+
+        <a href="jeux/miroir/index.html" target="_blank" class="carte-jeu section-corps">
+            <div class="visuel-jeu">
+                <img src="images/miroir.png" alt="Mirrhor"> 
+            </div>
+            <div class="info-jeu">
+                <h3>Mirrhor (TouchDesigner)</h3>
+            </div>
+        </a>
+
+    </main>
+
+</body>
+</html>
